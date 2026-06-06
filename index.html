@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الأعمال الأسطوري الخارق</title>
+    
+    <!-- استدعاء أفخم الخطوط اللولبية والعريضة الجاهزة -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Amiri:ital,wght@1,700&family=Cairo:wght@900&display=swap" rel="stylesheet">
+
+    <style>
+        /* إعدادات الألوان النارية والـ RGB المضيئة */
+        :root {
+            --rgb-glow: linear-gradient(45deg, #ff0055, #00f2fe, #7f00ff, #ff0055);
+            --fire-btn: linear-gradient(135deg, #ff3300, #ff007f);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #030207;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            overflow: hidden; /* لمنع التشتت أثناء حركات الأنيميشن والانفجارات */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 👑 طبقة صورتك الخلفية - واضحة ومشرقة ومتحركة ببطء سينمائي */
+        .ultimate-bg {
+            position: fixed;
+            top: -5%; left: -5%; width: 110%; height: 110%;
+            background-image: url('C:\\Users\\mohamed\\Desktop\\New folder (2)\\صوره.jpg'); /* اسم صورتك في المجلد */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.75; /* توازن سحري: الصورة واضحة جداً والنصوص مقروءة بامتياز */
+            z-index: -2;
+            animation: cosmicPan 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes cosmicPan {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-20px, -10px) scale(1.05); }
+        }
+
+        /* طبقة تظليل ذكية لحماية وضوح النصوص فوق صورتك الساطعة */
+        .bg-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(3, 2, 7, 0.4) 0%, rgba(3, 2, 7, 0.85) 100%);
+            z-index: -1;
+        }
+
+        #effect-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+        /* شريط تنقل زجاجي احترافي يجذب عملاء خمسات */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 8%; background: rgba(3, 2, 7, 0.65); backdrop-filter: blur(20px);
+            border-bottom: 2px solid transparent; border-image: var(--rgb-glow) 1; z-index: 20;
+        }
+
+        .logo {
+            font-size: 28px; font-weight: 900; background: var(--rgb-glow);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: glowText 4s linear infinite;
+        }
+
+        @keyframes glowText { 100% { background-position: 200% center; } }
+
+        .badge-live { color: #00ffcc; font-weight: bold; border: 1px solid #00ffcc; padding: 4px 12px; border-radius: 50px; font-size: 13px; background: rgba(0, 255, 204, 0.1); }
+
+        /* منطقة المحتوى التفاعلية الفخمة */
+        .premium-main { max-width: 1000px; margin: auto; text-align: center; padding: 30px; z-index: 20; }
+
+        /* خط لولبي ملكي عريض جداً مع حركة ظهور ترحيبية */
+        .spiral-mega-title {
+            font-family: 'Amiri', serif; font-style: italic; font-size: 68px; line-height: 1.2; margin-bottom: 25px;
+            animation: slideUpFade 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        .spiral-mega-title span {
+            font-family: 'Cairo', sans-serif; font-weight: 900; font-style: normal;
+            background: var(--rgb-glow); background-size: 300% 300%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: rgbFlow 5s infinite linear;
+        }
+
+        @keyframes rgbFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        @keyframes slideUpFade {
+            0% { transform: translateY(40px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .premium-desc {
+            color: #e2e8f0; font-size: 20px; line-height: 1.8; max-width: 750px; margin: 0 auto 45px auto;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6); opacity: 0;
+            animation: slideUpFade 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.3s forwards;
+        }
+
+        /* زر الانفجارات الليزرية الفخمة */
+        .btn-inferno-rgb {
+            position: relative; padding: 20px 55px; font-size: 22px; font-weight: 900; color: #fff;
+            background: #05040a; border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 35px rgba(255, 0, 85, 0.5); overflow: hidden; z-index: 25;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0; animation: slideUpFade 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.6s forwards;
+        }
+
+        .btn-inferno-rgb::before {
+            content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(#ff0055, #00f2fe, #7f00ff, #ff0055); animation: rotateLine 3s infinite linear; z-index: -2;
+        }
+
+        .btn-inferno-rgb::after {
+            content: ""; position: absolute; top: 3px; left: 3px; right: 3px; bottom: 3px; background: #030207; border-radius: 50px; z-index: -1;
+        }
+
+        @keyframes rotateLine { 100% { transform: rotate(360deg); } }
+
+        .btn-inferno-rgb:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 0 55px rgba(0, 242, 254, 0.7); }
+        .btn-inferno-rgb:active { transform: scale(0.95); }
+
+        footer { text-align: center; padding: 25px; color: #94a3b8; font-size: 15px; z-index: 20; background: rgba(3, 2, 7, 0.4); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body>
+
+    <!-- لوحة إطلاق الجزيئات والألعاب النارية التفاعلية -->
+    <canvas id="effect-canvas"></canvas>
+    
+    <!-- طبقة صورتك الواضحة -->
+    <div class="ultimate-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <header>
+        <div class="logo">القمة الرقمية</div>
+        <div class="badge-live">جاهز للعرض في خمسات 🚀</div>
+    </header>
+
+    <main class="premium-main">
+        <h1 class="spiral-mega-title">فن التصميم التفاعلي في <span>أبهى صور الشياكة</span></h1>
+        <p class="premium-desc">هذا الموقع يُمثل الجيل الجديد من واجهات المستخدم المتقدمة. يدمج الخطوط اللولبية الاحترافية وتأثيرات الـ RGB الليزرية مع أنظمة تفاعلية بالكامل تلاحق الفأرة وتنفجر بالبهجة عند النقر لتأسر قلوب عملائك.</p>
+        
+        <button class="btn-inferno-rgb" id="triggerBtn">أطلق العنان للإبداع ⚡</button>
+    </main>
+        
+    <footer>تمت البرمجه بواسطه محمد عبد الحي وبأعلى دقة برمجية © 2026</footer>
+
+    <!-- محرك التفاعلات البصرية الاحترافي جداً -->
+    <script>
+        const canvas = document.getElementById('effect-canvas'); const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        let particles = [];
+        const colors = ['#ff0055', '#00f2fe', '#7f00ff', '#ffcc00', '#00ffcc'];
+
+        class MagicParticle {
+            constructor(x, y, speedMult) {
+                this.x = x; this.y = y;
+                this.size = Math.random() * 5 + 2;
+                this.speedX = (Math.random() * 6 - 3) * speedMult;
+                this.speedY = (Math.random() * 6 - 3) * speedMult;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = 1;
+                this.decay = Math.random() * 0.012 + 0.008;
+            }
+            update() { this.x += this.speedX; this.y += this.speedY; this.opacity -= this.decay; }
+            draw() {
+                ctx.save(); ctx.globalAlpha = this.opacity; ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = this.color;
+                ctx.shadowBlur = 20; ctx.shadowColor = this.color; ctx.fill(); ctx.restore();
+            }
+        }
+
+        // تفاعل النقر (ألعاب نارية دائرية خارقة)
+        document.getElementById('triggerBtn').addEventListener('click', function() {
+            for(let i=0; i<80; i++) {
+                particles.push(new MagicParticle(window.innerWidth / 2, window.innerHeight / 2, 2.5));
+            }
+        });
+
+        // تفاعل الماوس الفخم (ذيل نيون ناعم يتبع يدك)
+        window.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.4) {
+                particles.push(new MagicParticle(e.clientX, e.clientY, 0.6));
+            }
+        });
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for(let i=0; i<particles.length; i++) {
+                particles[i].update(); particles[i].draw();
+                if(particles[i].opacity <= 0) { particles.splice(i, 1); i--; }
+            }
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+</html>
+
+
+
